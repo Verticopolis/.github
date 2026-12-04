@@ -44,13 +44,14 @@ art assets: every sprite is drawn in code.
 | --- | --- |
 | [Verticopolis/web](https://github.com/Verticopolis/web) | The game at [verticopolis.com](https://verticopolis.com) and its player's manual. **Start here** to report a bug, suggest an idea or contribute. |
 | [Verticopolis/engine](https://github.com/Verticopolis/engine) | The Rust simulation engine (the `verticopolis-engine` crate), its WebAssembly package `@verticopolis/engine`, the conformance suite and the [engine docs](https://docs.verticopolis.com/). |
-| [Verticopolis/components](https://github.com/Verticopolis/components) | `@verticopolis/components`: the renderer, the Windows 95 windows and menus, the procedural sprites and audio, and the engine binding a frontend builds on. |
+| [Verticopolis/components](https://github.com/Verticopolis/components) | `@verticopolis/components`: the renderer, the Windows 95 windows and menus, the procedural sprites and audio a frontend builds on. |
+| [Verticopolis/storage](https://github.com/Verticopolis/storage) | [`@verticopolis/storage`](https://www.npmjs.com/package/@verticopolis/storage): save storage for any game, with atomic writes and a backup, in a browser (IndexedDB), a desktop shell, or files on disk. It knows no game and no engine. |
 
-The game builds on the components, and both run the engine. Each repository
-was split out of the game's with its full history, so `git log` and
-`git blame` still reach every line's first commit. For a few more days, while
-the game switches over to the published packages, engine and component
-changes are on hold; issues are welcome in every repository now.
+The game runs the engine and draws with the components, both from their
+npm packages. The engine and the components were split out of the game's
+repository with their full history, so `git log` and `git blame` still reach
+every line's first commit. The storage package is new and stands on its own:
+any game can keep its saves with it. Issues are welcome in every repository.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Verticopolis/.github/main/profile/images/phone.png" alt="The game on a phone, with the tower filling the screen" width="220">
