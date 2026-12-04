@@ -14,6 +14,15 @@ name: PR template
 # checkout keeps credentials.
 on:
   workflow_call:
+    inputs:
+      runs-on:
+        description: >-
+          The runner the check runs on, as JSON: a label ("ubuntu-latest")
+          or a list of labels. A private repository with its own
+          self-hosted runners passes their labels; empty means
+          ubuntu-latest.
+        type: string
+        default: ""
   pull_request:
     branches: [main]
     types: [opened, edited, reopened, synchronize, ready_for_review]
@@ -24,7 +33,8 @@ permissions:
 jobs:
   description:
     name: PR template
-    runs-on: ubuntu-latest
+    # A pull_request run here has no inputs, so it stays on ubuntu-latest.
+    runs-on: ${{ fromJSON(inputs.runs-on || '"ubuntu-latest"') }}
     timeout-minutes: 5
     steps:
       - name: Check out the pull request's repository
