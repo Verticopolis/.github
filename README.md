@@ -14,8 +14,8 @@ GitHub uses these in any Verticopolis repository that has no file of its own:
 | `.github/ISSUE_TEMPLATE/` | Generic issue forms (bug, feature, documentation, task) |
 | `.github/PULL_REQUEST_TEMPLATE.md` | A generic pull request template |
 
-The game, the engine and the components keep their own issue forms and PR
-templates, written for what each one holds.
+The game, the engine, the components and the storage package keep their own
+issue forms and PR templates, written for what each one holds.
 
 ## Shared checks
 
