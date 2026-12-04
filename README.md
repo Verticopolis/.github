@@ -44,6 +44,11 @@ jobs:
     uses: Verticopolis/.github/.github/workflows/pr-template.yml@main
 ```
 
+`pr-template.yml` runs on `ubuntu-latest`. A private repository with its own
+self-hosted runners can run it there instead by passing their labels as
+JSON, for example `with: { runs-on: '["self-hosted","linux"]' }`. A public
+repository leaves the input out.
+
 The rules live in `checks/` with their tests. Run a check by hand from a
 checkout of this repository, pointing `--root` at the repository you are
 writing for:
