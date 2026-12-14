@@ -66,3 +66,33 @@ npm ci
 npm run typecheck
 npm test
 ```
+
+## The actions lock
+
+`.github/workflows/actions.lock` is GitHub's
+[workflow dependency lockfile](https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles).
+It pins every action the workflows use, and the actions those actions use,
+to a commit, and Actions runs the locked commit. The workflows name each
+action by its exact release tag (`actions/checkout@v7.0.1`), and the lockfile
+holds the commit. The **Verify the actions lock** check (`actions-lock.yml`)
+fails a pull request when the workflows and the lockfile disagree, or when a
+locked tag has moved upstream.
+
+- **After adding a workflow or changing a `uses:` line,** regenerate the
+  lockfile and commit it with the workflow. Never edit it by hand.
+
+  ```sh
+  gh extension install github/gh-actions-lock   # once
+  gh actions-lock
+  ```
+
+- **Dependabot does not run here,** so a tag stays where it is until someone
+  raises it by hand: edit the `uses:` line, then run `gh actions-lock`.
+- **Read a lockfile diff like a dependency bump.** A changed `commit` is new
+  code that will run. A changed `owner_id` or `repo_id` means the name now
+  points at a different repository: stop and find out why.
+- **A tag that moved upstream** fails the check. Read the action's history
+  first, then run `gh actions-lock --relock`.
+- **Not covered:** container images. The actions the shared reusable
+  workflows use are locked here: a caller's own lockfile does not reach
+  them.
