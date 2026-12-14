@@ -11,7 +11,7 @@ GitHub uses these in any Verticopolis repository that has no file of its own:
 | --- | --- |
 | `.github/FUNDING.yml` | The Sponsor button |
 | `SECURITY.md` | How to report a vulnerability privately |
-| `.github/ISSUE_TEMPLATE/` | Generic issue forms (bug, feature, documentation, task) |
+| `.github/ISSUE_TEMPLATE/` | Generic issue forms (bug, feature, documentation, task), each setting its issue type |
 | `.github/PULL_REQUEST_TEMPLATE.md` | A generic pull request template |
 
 The game, the engine, the components and the storage package keep their own
