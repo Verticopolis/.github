@@ -1,6 +1,7 @@
 name: 📚 Documentation issue
 description: A README, guide or other page in this repository is wrong, unclear, or missing.
 labels: ["documentation", "needs-triage"]
+type: Task
 body:
   - type: input
     id: location
