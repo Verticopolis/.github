@@ -86,8 +86,10 @@ locked tag has moved upstream.
   gh actions-lock
   ```
 
-- **Dependabot does not run here,** so a tag stays where it is until someone
-  raises it by hand: edit the `uses:` line, then run `gh actions-lock`.
+- **Dependabot keeps the tags current** (`.github/dependabot.yml`, monthly,
+  one grouped PR). It raises a tag and rewrites its lockfile entry in the same
+  pull request. To raise one sooner, edit the `uses:` line and run
+  `gh actions-lock`.
 - **Read a lockfile diff like a dependency bump.** A changed `commit` is new
   code that will run. A changed `owner_id` or `repo_id` means the name now
   points at a different repository: stop and find out why.

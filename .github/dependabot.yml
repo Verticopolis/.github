@@ -1,0 +1,16 @@
+version: 2
+updates:
+  # Routine version-update PRs for the actions the shared workflows use,
+  # monthly and grouped so they arrive as one PR a month. The workflows name
+  # each action by its exact tag, and .github/workflows/actions.lock holds the
+  # commit. Dependabot raises the tag and rewrites its lockfile entry in the
+  # same PR, so the two cannot drift.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    rebase-strategy: auto
+    groups:
+      actions:
+        patterns:
+          - "*"
