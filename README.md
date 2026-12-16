@@ -17,6 +17,12 @@ GitHub uses these in any Verticopolis repository that has no file of its own:
 The game, the engine, the components and the storage package keep their own
 issue forms and PR templates, written for what each one holds.
 
+## Shared docs
+
+| Page | What it covers |
+| --- | --- |
+| [docs/bmad.md](docs/bmad.md) | The BMAD install every repository carries: versions, why we hold them, when and how to upgrade, and how to customize without forking |
+
 ## Shared checks
 
 Three reusable workflows keep issues, pull requests and labels in the same
