@@ -37,7 +37,9 @@ installer, the `bmad` agent in place of `bmad-help`, a ticket tree in place of
 epics and sprint status files, `bmad-quick-dev` renamed `bmad-build`, the
 review layers reworked, the Creative Intelligence Suite replaced, and strict
 validation of `_bmad/custom/` overrides. The 6.10 to 6.12 releases already
-renamed or retired several skills our instructions name.
+renamed or retired several skills our instructions name. The hold covers the
+whole 7.x line: later 7.x releases (7.2.1 is npm's `latest` on 2026-12-16)
+build on the same rebuild and change none of the reasons below.
 
 Game Dev Studio has no release for v7 yet (its newest, v0.7.2, follows
 v6), and our review rules depend on `gds-code-review`. Moving now would break
